@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "net.sinoev/vin",
+  "title": "SinoEV China EV VIN & Battery SOH",
+  "description": "Free 17-char China L-VIN specs check, mainland China claims history, and EV/PHEV battery SOH.",
+  "version": "5.1.0",
+  "websiteUrl": "https://www.sinoev.net/vin/en/ai",
+  "icons": [
+    {
+      "src": "https://www.sinoev.net/favicon-light.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"],
+      "theme": "light"
+    },
+    {
+      "src": "https://www.sinoev.net/favicon-dark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"],
+      "theme": "dark"
+    },
+    {
+      "src": "https://www.sinoev.net/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/sinoev-net/sinoev-vin-mcp",
+    "source": "github",
+    "id": "1487186748"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.sinoev.net/api/vin/mcp"
+    }
+  ]
+}

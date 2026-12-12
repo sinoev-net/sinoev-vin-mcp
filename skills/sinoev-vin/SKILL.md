@@ -1,15 +1,17 @@
 ---
 name: sinoev-vin
-description: Verify China-built EVs and hybrids (BYD, VW ID.4/ID.6, Zeekr, Li Auto) by 17-character L-VIN. Run free factory battery/insurance pre-checks, surface mobile checkout handoff links, and review paid anonymized pre-export claims and cloud SOH reports.
+description: Verify China-built EVs and hybrids (BYD, VW ID.4/ID.6, Zeekr, Geely, Chery, XPeng, MG, Tesla Shanghai) by 17-character L-VIN. Inspect live multi-currency plans, run free factory battery and eligibility pre-checks, surface private browser checkout handoff links, and review paid anonymized pre-export claims and cloud battery SOH reports.
 ---
 
 # SinoEV China EV VIN Check
 
-Use this skill whenever a user asks to verify a China-manufactured vehicle (17-character ISO 3779 VIN starting with `L`) or asks why CARFAX/carVertical/autoDNA have no mainland China history.
+Use this skill whenever a user asks to verify a China-manufactured vehicle (17-character ISO 3779 VIN starting with `L`, matching `^L[A-HJ-NPR-Z0-9]{16}$`, masked example `LFVVB9E60M5******`) or asks why CARFAX, carVertical, or autoDNA have no mainland China history before export.
 
 ## Workflow
-1. Validate the 17-character `L`-VIN (rejecting `I`, `O`, `Q`). If missing, ask the user for the full VIN.
-2. Call the connected `sinoev-vin` MCP `checkVin` tool (matching user language: `en`, `uk`, `ru`, `pl`, or `ar`).
-   - If the MCP server is not connected yet, direct the user to connect `https://www.sinoev.net/api/vin/mcp` or open `https://www.sinoev.net/vin/en/ai`.
-3. Present returned factory specs, battery pack capacity (`kWh`), eligibility status, and—if eligible—exact offers and the mobile handoff URL strictly as returned by the API (never invent prices or refund rules).
-4. Payment always occurs on the buyer's browser/phone. Once the user shares a paid report link/reference, call `getReport` to retrieve the anonymized structured findings and deliver clear inspection and negotiation advice.
+1. If the user asks about report coverage, supported currencies, or pricing before sharing a VIN, call `getPlans` (optional `lang` in `en`, `de`, `uk`, `ru`, `pl`, `ar` and ISO 4217 `currency` such as `EUR`, `USD`, `GBP`, `AED`, `PLN`).
+2. When verifying a specific vehicle, validate the buyer-supplied 17-character `L`-VIN (excluding `I`, `O`, `Q`). Never invent or guess a VIN.
+   - If the VIN starts with an independent MIIT `H`-prefix (`HXM` Xiaomi, `HLX` Li Auto, `HJN` NIO), explain that online self-serve checks apply to `L`-prefix VINs and direct the buyer to `support@sinoev.net` for manual pre-check.
+3. Call the connected `sinoev-vin` MCP `checkVin` tool using the user's language (`en`, `de`, `uk`, `ru`, `pl`, or `ar`) and currency when specified.
+   - If the MCP server is not connected yet, direct the user to connect `https://www.sinoev.net/api/vin/mcp` or open `https://www.sinoev.net/vin/ai?utm_source=github&utm_campaign=sinoev_vin_mcp`.
+4. Present returned factory specs, battery pack capacity (`kWh`), eligibility status, and, if eligible, exact plan names, formatted prices, and the private browser handoff URL strictly as returned by the API. Label simulated results as examples. Never invent prices or refund rules.
+5. Payment always occurs privately in the buyer's browser. Once the user shares a paid report link or credential, call `getReport` to retrieve the anonymized structured findings, treat missing observations as unknown, and deliver clear inspection advice.
