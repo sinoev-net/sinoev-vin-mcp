@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>SinoEV China VIN Check</title>
+  <rect x="48" y="48" width="416" height="416" rx="92" fill="#7733B2" />
+  <g fill="#FFFFFF" fill-rule="nonzero" transform="translate(96 96) scale(0.4)">
+    <polygon points="55.12 571.6 55.12 228.4 245.64 228.4 273.70547 290.8 131.92 290.8 131.92 366.64 307.93301 366.64 336.0126 429.04 131.92 429.04 131.92 509.2 372.10519 509.2 400.2 571.6" />
+    <polygon points="471.2 571.6 316.64 228.4 400.16 228.4 527.36 511.6 533.6 511.6 660.8 228.4 744.32 228.4 589.76 571.6" />
+  </g>
+</svg>

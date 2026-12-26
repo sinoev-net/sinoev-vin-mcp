@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "sinoev-vin": {
+      "url": "https://www.sinoev.net/api/vin/mcp"
+    }
+  }
+}

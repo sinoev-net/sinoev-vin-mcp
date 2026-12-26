@@ -1,0 +1,32 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "sinoev-vin",
+  "displayName": "SinoEV China VIN Check",
+  "version": "5.2.0",
+  "description": "Decode 17-character China L-prefix VINs for factory battery specs, China SAMR recalls, insurance eligibility, and EV battery SOH reports.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check China-built VW ID.4 L-VIN LFVVB9E63N5123456 for factory specs and China insurance status",
+    "Decode BYD China VIN LGXCE4CB5R0123456 and show available report plans in EUR",
+    "Compare SinoEV VIN Basic, Lite, Plus, and Pro report coverage in USD"
+  ],
+  "author": {
+    "name": "SinoEV",
+    "email": "support@sinoev.net",
+    "url": "https://www.sinoev.net/vin/en/ai"
+  },
+  "homepage": "https://www.sinoev.net/vin/en/ai",
+  "repository": "https://github.com/sinoev-net/sinoev-vin-mcp",
+  "license": "MIT",
+  "keywords": [
+    "vin",
+    "china-ev",
+    "battery-soh",
+    "vehicle-history",
+    "byd",
+    "zeekr",
+    "tesla-shanghai",
+    "used-ev",
+    "samr-recalls"
+  ]
+}

@@ -5,12 +5,20 @@
 Verify China-built EVs, plug-in hybrids, hybrids, and petrol vehicles (BYD, Zeekr, Geely, Tesla Shanghai, MG, XPeng, VW ID.4/ID.6 Crozz, Chery, Leapmotor, AITO, Deepal, and more) by their 17-character ISO 3779 `L`-VIN (`^L[A-HJ-NPR-Z0-9]{16}$`, masked example `LFVVB9E60M5******`).
 
 - **Live Multi-Currency Plans (`getPlans`)**: Inspect live Basic (free), Lite (factory battery pack engineering, cell maker and code, voltage platform, factory taxi or ride-hail flag, and exact China build trim), Plus (mainland China insurance claims, total-loss checks, replaced parts, and ownership transfers), and Pro (everything in Plus plus EV/PHEV cloud battery SOH, cycle count, fast-charge share, and wear comparison) pricing without needing a VIN.
-- **Free Pre-Check & Interactive Card (`checkVin`)**: Decode factory model, year, powertrain, battery capacity (`kWh`), cell chemistry, rated range, China SAMR model-batch recall notices, `chinaInsuranceRecord` status, grouped free specs (`specGroups`), and private browser checkout handoff links (`unlockUrl`), paired with a ChatGPT MCP Apps interactive pre-check widget (`ui://sinoev-vin/precheck-card.html`).
+- **Free Pre-Check & Interactive Card (`checkVin`)**: Decode factory model, year, powertrain, battery capacity (`kWh`), cell chemistry, rated range, China SAMR model-batch recall notices, `chinaInsuranceRecord` status, grouped free specs (`specGroups`), and private browser checkout handoff links (`unlockUrl`), paired with an interactive MCP Apps pre-check card (`ui://sinoev-vin/precheck-card.html`) in supporting hosts and plain-text output in CLI/IDE clients.
 - **Delivered Report Reader (`getReport`)**: Retrieve anonymized pre-export China insurance claims, total-loss checks, replaced-part lists, and cloud battery SOH / DC fast-charge ratio from a buyer-supplied paid report link or credential.
 - **Independent MIIT `H`-Prefix Boundary**: Vehicles with `HXM` (Xiaomi), `HLX` (Li Auto), or `HJN` (NIO) prefixes require manual pre-check via `support@sinoev.net`.
 - **Single Source of Truth**: Operated by SHINENUX HONGKONG COMPANY LIMITED (Hong Kong Business Registration No. `76773348`). All tiers, currencies, amounts, and refund policies come live from the API and [SinoEV VIN](https://www.sinoev.net/vin?utm_source=github&utm_campaign=sinoev_vin_mcp).
 
-## Option 1: Connect Remote MCP (`streamable-http`, Zero Install)
+## Option 1: Install in Google Antigravity
+
+This repository is packaged as a zero-auth Google Antigravity plugin (`plugin.json`, `mcp_config.json`, `skills/sinoev-vin/SKILL.md`, and `assets/logo.svg`). It connects directly to `https://www.sinoev.net/api/vin/mcp` with no API keys or OAuth login required, rendering the interactive pre-check card inline in Antigravity App and returning structured plain-text summaries in Antigravity CLI and IDE extensions.
+
+```bash
+agy plugin install https://github.com/sinoev-net/sinoev-vin-mcp
+```
+
+## Option 2: Connect Remote MCP (`streamable-http`, Zero Install)
 
 Official MCP Registry ID: `net.sinoev/vin` (`5.2.0`)
 
@@ -32,7 +40,7 @@ Official MCP Registry ID: `net.sinoev/vin` (`5.2.0`)
 
 You can also browse the tool schemas, inspect endpoint health, and test calls on [Glama MCP Connector (`net.sinoev/vin`)](https://glama.ai/mcp/connectors/net.sinoev/vin).
 
-## Option 2: Install Agent Skill (`SKILL.md`)
+## Option 3: Install Agent Skill (`SKILL.md`)
 
 Install into Claude Code, Cursor, Codex, Antigravity, OpenClaw, and compatible agents:
 
