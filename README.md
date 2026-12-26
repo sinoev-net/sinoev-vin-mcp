@@ -8,7 +8,7 @@ Verify China-built EVs, plug-in hybrids, hybrids, and petrol vehicles (BYD, Zeek
 - **Free Pre-Check & Interactive Card (`checkVin`)**: Decode factory model, year, powertrain, battery capacity (`kWh`), cell chemistry, rated range, China SAMR model-batch recall notices, `chinaInsuranceRecord` status, grouped free specs (`specGroups`), and private browser checkout handoff links (`unlockUrl`), paired with an interactive MCP Apps pre-check card (`ui://sinoev-vin/precheck-card.html`) in supporting hosts and plain-text output in CLI/IDE clients.
 - **Delivered Report Reader (`getReport`)**: Retrieve anonymized pre-export China insurance claims, total-loss checks, replaced-part lists, and cloud battery SOH / DC fast-charge ratio from a buyer-supplied paid report link or credential.
 - **Independent MIIT `H`-Prefix Boundary**: Vehicles with `HXM` (Xiaomi), `HLX` (Li Auto), or `HJN` (NIO) prefixes require manual pre-check via `support@sinoev.net`.
-- **Single Source of Truth**: Operated by SHINENUX HONGKONG COMPANY LIMITED (Hong Kong Business Registration No. `76773348`). All tiers, currencies, amounts, and refund policies come live from the API and [SinoEV VIN](https://www.sinoev.net/vin?utm_source=github&utm_campaign=sinoev_vin_mcp).
+- **Single Source of Truth**: Operated by SINOEV LTD (England and Wales, Company No. `17529365`). All tiers, currencies, amounts, and refund policies come live from the API and [SinoEV VIN](https://www.sinoev.net/vin?utm_source=github&utm_campaign=sinoev_vin_mcp).
 
 ## Option 1: Install in Google Antigravity
 
