@@ -3,7 +3,7 @@
   "name": "net.sinoev/vin",
   "title": "SinoEV China EV VIN & Battery SOH",
   "description": "Free 17-char China L-VIN specs check, mainland China claims history, and EV/PHEV battery SOH.",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "websiteUrl": "https://www.sinoev.net/vin/en/ai",
   "icons": [
     {
