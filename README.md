@@ -10,6 +10,42 @@ Verify China-built EVs, plug-in hybrids, hybrids, and petrol vehicles (BYD, Zeek
 - **Independent MIIT `H`-Prefix Boundary**: Vehicles with `HXM` (Xiaomi), `HLX` (Li Auto), or `HJN` (NIO) prefixes require manual pre-check via `support@sinoev.net`.
 - **Single Source of Truth**: Operated by SINOEV LTD (England and Wales, Company No. `17529365`). All tiers, currencies, amounts, and refund policies come live from the API and [SinoEV VIN](https://www.sinoev.net/vin?utm_source=github&utm_campaign=sinoev_vin_mcp).
 
+## Connect in Claude (Remote MCP Connector)
+
+Connect SinoEV VIN directly in Claude with zero API keys and zero OAuth setup. All three tools (`getPlans`, `checkVin`, `getReport`) are read-only, and paid report checkout happens privately in the buyer's browser.
+
+- **Claude Web / Desktop Custom Connector**: Open `https://claude.ai/settings/connectors`, add a new remote MCP connector, and paste:
+  `https://www.sinoev.net/api/vin/mcp`
+- **Claude Code CLI**:
+```bash
+claude mcp add --transport http sinoev-vin https://www.sinoev.net/api/vin/mcp
+```
+- **Claude Desktop / MCP JSON**:
+```json
+{
+  "mcpServers": {
+    "sinoev-vin": {
+      "type": "http",
+      "url": "https://www.sinoev.net/api/vin/mcp"
+    }
+  }
+}
+```
+- Supports interactive MCP Apps card (`ui://sinoev-vin/precheck-card.html`) in compatible hosts and structured JSON/text responses everywhere else.
+- Official AI setup guide: https://www.sinoev.net/vin/ai?utm_source=github&utm_campaign=sinoev_vin_mcp
+
+## Connect in Gemini / Antigravity (`agy plugin install`)
+
+This repository ships as a ready-to-install, keyless Google Antigravity plugin (`plugin.json`, `mcp_config.json`, `skills/sinoev-vin/SKILL.md`, and `assets/logo.svg`).
+
+```bash
+agy plugin install https://github.com/sinoev-net/sinoev-vin-mcp
+```
+
+- Renders the interactive pre-check card inline in Antigravity App and returns plain-text summaries in Antigravity CLI and IDE extensions.
+- For Gemini CLI or custom Gemini MCP clients, point your Streamable HTTP MCP config at `https://www.sinoev.net/api/vin/mcp` (no API key required).
+- Once approved in the Partner Marketplace, you can also install via: `agy plugin install sinoev-vin@antigravity-plugins-partners`.
+
 ## Option 1: Install in Google Antigravity
 
 This repository is packaged as a zero-auth Google Antigravity plugin (`plugin.json`, `mcp_config.json`, `skills/sinoev-vin/SKILL.md`, and `assets/logo.svg`). It connects directly to `https://www.sinoev.net/api/vin/mcp` with no API keys or OAuth login required, rendering the interactive pre-check card inline in Antigravity App and returning structured plain-text summaries in Antigravity CLI and IDE extensions.
